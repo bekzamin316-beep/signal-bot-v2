@@ -79,9 +79,9 @@ pytest tests/ -v
 
 | Tariff | Duration | Price |
 |---|---|---|
-| 🥉 1 oy | 1 month | $25 |
-| 🥈 3 oy | 3 months | $50 |
-| 🥇 6 oy | 6 months | $100 |
+| 🥉 1 oy | 1 month | $30 |
+| 🥈 3 oy | 3 months | $60 |
+| 🥇 6 oy | 6 months | $120 |
 
 Tariffs are **dynamic** — managed from admin panel. No code changes needed.
 
