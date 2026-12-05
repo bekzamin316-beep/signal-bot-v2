@@ -98,7 +98,20 @@ export function PaymentPage() {
       // @ts-ignore
       const tg = window.Telegram?.WebApp;
       if (tg && typeof tg.openInvoice === 'function') {
-        const status = await tg.openInvoice(data.invoiceUrl);
+        const status = await new Promise<string>((resolve) => {
+          let settled = false;
+          const done = (s: string) => {
+            if (settled) return;
+            settled = true;
+            resolve(s || 'cancelled');
+          };
+          try {
+            tg.openInvoice(data.invoiceUrl, done);
+          } catch (e) {
+            done('failed');
+          }
+          setTimeout(() => done('cancelled'), 120000);
+        });
         if (status === 'paid') {
           setDone(true);
         } else {
