@@ -25,6 +25,13 @@ class Settings(BaseSettings):
     DB_USER: str = "postgres"
     DB_PASSWORD: str = ""
     DATABASE_URL: str = ""
+    # Ikkinchi (zaxira) bepul baza — har kecha shu bazaga nusxa ko'chiriladi.
+    REPLICA_DATABASE_URL: str = ""
+    # Har kecha bazadan zaxira olib adminlarga Telegram orqali yuborish
+    BACKUP_HOUR: int = 2
+    BACKUP_TO_TELEGRAM: bool = True
+    # Zaxira fayli yuboriladigan yopiq kanal
+    BACKUP_CHANNEL_ID: str = ""
 
     REDIS_HOST: str = "localhost"
     REDIS_PORT: int = 6379

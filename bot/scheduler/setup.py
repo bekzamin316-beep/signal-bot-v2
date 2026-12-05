@@ -34,6 +34,13 @@ async def setup_scheduler(bot) -> None:  # type: ignore[no-untyped-def]
 
         await purge_non_subscribers_job(bot)
 
+    # Har kecha baza zaxirasi (Neon/Railway o'chib qolsa ham ma'lumot qoladi)
+    from bot.config import settings as _s
+    @scheduler.scheduled_job(CronTrigger(hour=_s.BACKUP_HOUR, minute=30))
+    async def backup_job():
+        from bot.scheduler.jobs import backup_and_replica_job
+        await backup_and_replica_job(bot)
+
     # Kripto to'lovlar — har 60 soniyada blokcheyndan tekshirish
     from bot.services.settings_service import get_setting as _get_setting
 
